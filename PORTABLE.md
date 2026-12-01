@@ -1,0 +1,7 @@
+# Windows portable core EXE (2.8.3)
+
+This is a local build kit, not a compiled binary. See README for prerequisites. From the updated source folder, rename any existing `dist\OIIA Studio` directory, then run `build-windows-exe.bat`. The script creates `.venv-core` and installs only the core requirements; it never copies the old CUDA `.venv`. If `.venv-core` is contaminated with AI packages, rename or remove that build-only environment and rebuild.
+
+The output is `dist\OIIA Studio\OIIA-Studio.exe`. Keep the entire folder together. A private Python 3.11 runtime, FFmpeg/FFplay, UI and samples are bundled. AI packages are **not** bundled. The builder starts the packaged launcher from an external working directory and checks core imports, absence of AI packages, bundled FFmpeg, actual Tk animation and temporary FLAC/MIDI export before publishing. The smoke test is not a GPU test. Failed builds leave diagnostics in `dist\build-failed.log` where available.
+
+First launch offers managed CPU/GPU AI or existing stems, with no Python picker. Previously verified legacy environments can also be reverified when available. The installer clones its bundled Python and validates its prefix and pip before downloading packages. The packaged smoke test exercises that clone without network access. Installation is in the user profile and runs with consent. See README. The launcher and installer are unsigned, require normal Windows system dependencies, and have not been built/tested on Windows by this release's Linux authoring environment.

@@ -1,0 +1,6 @@
+# Keep the three native CUDA packages on the same release and backend.
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+torchaudio==2.11.0+cu128
+# CUDA 12.x / cuDNN 9; do not resolve a CUDA 13-only ORT wheel.
+onnxruntime-gpu==1.22.0

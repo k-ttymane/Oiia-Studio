@@ -1,0 +1,32 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="OIIA Studio" Manufacturer="OIIA Studio" Version="$(var.Version)" UpgradeCode="{2E0A2F3A-905B-46F9-B184-FD1CA3AC3A75}" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of OIIA Studio is already installed." Schedule="afterInstallInitialize" />
+    <!-- Self-contained core MSI; optional AI packages are not part of this payload. -->
+    <MediaTemplate EmbedCab="yes" MaximumUncompressedMediaSize="500" CabinetTemplate="oiia-{0}.cab" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="OIIA Studio" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <Feature Id="Studio" Title="OIIA Studio" Level="1">
+      <ComponentGroupRef Id="Payload" />
+      <ComponentRef Id="Launcher" />
+      <ComponentRef Id="StartMenuLink" />
+    </Feature>
+  </Package>
+  <Fragment>
+    <ComponentGroup Id="Payload" Directory="INSTALLFOLDER">
+      <Files Include="$(var.Payload)\**">
+        <Exclude Files="$(var.Payload)\OIIA-Studio.exe" />
+        <Exclude Files="$(var.Payload)\build-smoke.log" />
+        <Exclude Files="$(var.Payload)\**\*.pyc" />
+      </Files>
+    </ComponentGroup>
+    <Component Id="Launcher" Directory="INSTALLFOLDER" Guid="*">
+      <File Id="StudioExe" Source="$(var.Payload)\OIIA-Studio.exe" KeyPath="yes" />
+    </Component>
+    <Component Id="StartMenuLink" Directory="ProgramMenuFolder" Guid="{A0E8C659-86A0-4E52-A105-897EA4E07083}">
+      <Shortcut Id="StudioDirectShortcut" Name="OIIA Studio" Advertise="no" Target="[#StudioExe]" WorkingDirectory="INSTALLFOLDER" />
+      <RegistryValue Root="HKMU" Key="Software\OIIAStudio" Name="StartMenuLink" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>
