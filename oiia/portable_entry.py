@@ -34,10 +34,14 @@ def self_test():
         if Path(shutil.which(name) or '').resolve() != expected.resolve():
             raise RuntimeError(f'{name} did not resolve to the bundled binary')
         subprocess.run([str(expected), '-version'], check=True, stdout=subprocess.DEVNULL, **child_process_options())
+    from .branding import set_app_id
+    set_app_id()
     window = tk.Tk()
     try:
         window.withdraw()
         studio = Studio(window)
+        if not getattr(window, "_oiia_icon_images", None):
+            raise RuntimeError("Bundled app icon did not load")
         cat = studio.cat
         if len(cat.frames) < 2:
             raise RuntimeError('Bundled animation did not load: ' + str(cat.load_error))

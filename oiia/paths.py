@@ -2,7 +2,7 @@
 from pathlib import Path
 import os
 
-VERSION='2.8.7'
+VERSION='2.8.9'
 UPGRADE_CODE='{2E0A2F3A-905B-46F9-B184-FD1CA3AC3A75}'
 
 

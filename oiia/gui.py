@@ -10,6 +10,7 @@ from .pipeline import Settings, build, build_song
 from .cat import ProcessingCat, source_count
 from .progress import ProgressState, display_rate
 from .paths import data_root, VERSION
+from .branding import apply_window_icon, set_app_id
 from . import runtime
 import shutil
 from uuid import uuid4
@@ -17,6 +18,7 @@ from uuid import uuid4
 class Studio:
     def __init__(self,root):
         self.root=root; root.title(f'OIIA Studio {VERSION} • Vocal Replacement')
+        apply_window_icon(root)
         # Fit the user's preferred proportions without extending below the screen.
         sw,sh=root.winfo_screenwidth(),root.winfo_screenheight()
         width=min(1080,max(320,sw-48)); height=min(1020,max(320,sh-100))
@@ -511,4 +513,5 @@ class Studio:
         self.stop(); self.root.after_cancel(self.poll_timer); self.tmp.cleanup(); self.root.destroy()
 
 def launch():
+    set_app_id()
     root=tk.Tk(); studio=Studio(root); root.after(150,studio.initial_runtime); root.mainloop()

@@ -106,7 +106,8 @@ def compile_launcher(stage):
     if not csc.is_file():
         raise RuntimeError('Windows .NET Framework C# compiler not found. Enable/install .NET Framework 4.8 and retry.')
     run([csc, '/nologo', '/target:winexe', '/platform:x64', '/optimize+',
-         '/r:System.Windows.Forms.dll', '/out:' + str(stage / 'OIIA-Studio.exe'),
+         '/r:System.Windows.Forms.dll', '/win32icon:' + str(stage / 'app' / 'assets' / 'icon' / 'oiia-studio.ico'),
+         '/out:' + str(stage / 'OIIA-Studio.exe'),
          ROOT / 'packaging' / 'Launcher.cs'])
 
 
@@ -128,7 +129,7 @@ def main():
     try:
         copy_runtime(stage)
         copy_ffmpeg(stage)
-        for name in ('oiia', 'samples', 'demo'):
+        for name in ('oiia', 'samples', 'demo', 'assets'):
             copy_tree(ROOT / name, stage / 'app' / name)
         for name in ('README.md', 'RELEASE-CHECKS.md', 'INSTALL-MSI.md'):
             shutil.copy2(ROOT / name, stage / 'app' / name)

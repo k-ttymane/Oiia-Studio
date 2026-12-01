@@ -1,4 +1,4 @@
-# Windows MSI build and upgrades (2.8.7)
+# Windows MSI build and upgrades (2.8.9)
 
 1. Update the source folder with this ZIP. Build the core EXE first using `build-windows-exe.bat` (see PORTABLE.md). No CUDA installation needed for the build.
 2. Install .NET 8 SDK if necessary, then in PowerShell:
@@ -9,7 +9,7 @@ dotnet tool install --global wix --version 5.0.2
 
 If WiX 5 is already installed, skip that command. Run `build-windows-msi.bat`. It uses the freshly built core EXE, validates its version and runs its core smoke test, then builds the MSI with WiX 5.
 
-Output: `dist\OIIA-Studio-2.8.7-MSI\OIIA-Studio-2.8.7-x64.msi` (embedded cabinets, no external CAB files). Run `powershell -ExecutionPolicy Bypass -File .\install-with-log.ps1` from the MSI output folder to install with a diagnostic log, or double-click the MSI to install to `C:\Program Files\OIIA Studio` (UAC approval); launch via Start menu. Runtime setup runs later, under the ordinary user's account. CUDA packages/models are not MSI contents. Size depends on the local FFmpeg and Python/core wheel sizes; measure the result before distributing.
+Output: `dist\OIIA-Studio-2.8.9-MSI\OIIA-Studio-2.8.9-x64.msi` (embedded cabinets, no external CAB files). Run `powershell -ExecutionPolicy Bypass -File .\install-with-log.ps1` from the MSI output folder to install with a diagnostic log, or double-click the MSI to install to `C:\Program Files\OIIA Studio` (UAC approval); launch via Start menu. Runtime setup runs later, under the ordinary user's account. CUDA packages/models are not MSI contents. Size depends on the local FFmpeg and Python/core wheel sizes; measure the result before distributing.
 
 The stable UpgradeCode is unchanged. Future releases must increment VERSION and rebuild the core payload; choose **Install update MSI…** inside Studio to select a newer local installer. The app checks family and version, asks for approval, opens Windows Installer and closes. The MSI replaces application files; it does not touch `%LOCALAPPDATA%\OIIAStudio`. An unchanged AI compatibility fingerprint reuses the runtime. New incompatible runtime requirements prompt for consent. No silent online updates, signing or trusted release feed is implemented. MSI properties alone do not authenticate publishers. Use only trusted installers .
 
@@ -23,3 +23,5 @@ The stable UpgradeCode is unchanged. Future releases must increment VERSION and 
 - Build a newer MSI version with the same runtime ABI; upgrade the installed program, verify old AI pointer and models unchanged. Verify downgrade rejection, uninstallation and reinstallation.
 
 These target-machine checks have not been run here. Runtime downloads may involve several GB and optional models download separately. See RELEASE-CHECKS.md for observed offline tests and limitations.
+
+The 2.8.9 launcher includes the lime-green cat icon. The MSI direct Start menu shortcut and Apps & Features entry use the same embedded icon. If an old taskbar pin still shows the previous icon after upgrading, unpin it and pin the new Start menu entry.

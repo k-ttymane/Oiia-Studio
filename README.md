@@ -1,6 +1,18 @@
-# OIIA Studio 2.8.7
+# OIIA Studio 2.8.9
+
+<p align="center">
+  <img src="assets/readme/wordmark.png" alt="OIIA Studio logo with the lime-green cat" width="420">
+</p>
+
+![OIIA Studio promotional showcase](assets/readme/banner.webp)
 
 Native desktop audio replacement workstation. Includes the cleaned O/EE/IH/AA samples, actual spinning cat animation, adaptive gate, word-aware rap mode, live logs, progress and FLAC/WAV/MIDI export. **New: optional, separately installed AI runtimes.** This is source and a Windows build kit, not a compiled EXE or MSI.
+
+## Application screenshot
+
+The actual OIIA Studio 2.8.7 window, supplied by the developer, preserved without cropping or retouching. The banner above is promotional artwork.
+
+![Actual OIIA Studio desktop window](assets/readme/screenshot.webp)
 
 ## Windows: update or build
 
@@ -69,3 +81,7 @@ Start with **Strict**, gate -22 dB relative, for noisy separated stems. Auto is 
 ### 2.8.7 layout and pitch
 
 Startup targets a 1080×1020 client area, capped to the display; the footer is reserved before the expanding notebook. Upper controls scroll vertically when necessary to preserve the notes/log pane. The blue bar and live log display iteration throughput as `oiias per second` (not actual syllables per second); saved logs retain native worker output. Both CREPE and YIN now check accepted voiced frames for octave-low estimates using waveform periodicity at half and quarter periods. Corrections require sustained evidence; real bass notes and glides are not globally octave-shifted. Re-analyze existing songs to apply pitch repair. No AI runtime or cache changes.
+
+### 2.8.8 branding
+
+The supplied logo and promotional banner are tracked under `assets/readme/`; the original logo is retained as `logo.webp`. The program icon uses the separately approved full-square OIIA cat on lime green, resized without cropping into `assets/icon/oiia-studio.png` and a multi-resolution Windows `.ico` (updated in 2.8.9). The launcher embeds the ICO, Tk uses the PNG at multiple sizes, and the direct MSI Start menu shortcut and Apps & Features icon reference the branded launcher. Windows taskbar grouping uses a stable AppUserModelID shared by the GUI and shortcut. Existing pins may need to be unpinned and pinned again to refresh Windows icon caches. Audio algorithms, AI runtime compatibility and user data are unchanged.
