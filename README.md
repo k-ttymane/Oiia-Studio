@@ -12,7 +12,7 @@ Native desktop audio replacement workstation. Includes the cleaned O/EE/IH/AA sa
 
 The actual OIIA Studio 2.8.7 window, supplied by the developer, preserved without cropping or retouching. The banner above is promotional artwork.
 
-![Actual OIIA Studio desktop window](assets/readme/screenshot.webp)
+![Actual OIIA Studio desktop window](assets/readme/screenshot.png)
 
 ## Windows: update or build
 
